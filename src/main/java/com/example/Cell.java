@@ -1,3 +1,4 @@
+package com.example;
 public class Cell {
     public char character;
     public short foreground_color;
@@ -16,8 +17,17 @@ public class Cell {
         underline = a.underline;
     }
 
+    public Cell(char character, Cell a) {
+        this.character = character;
+        foreground_color = a.foreground_color;
+        background_color = a.background_color;
+        bold = a.bold;
+        italic = a.italic;
+        underline = a.underline;
+    }
+
     public Cell() {
-        character = '\0';
+        character = ' ';
         foreground_color = 0;
         background_color = 0;
         bold = false;
