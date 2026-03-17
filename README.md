@@ -1,18 +1,19 @@
-## Getting Started
+## How it works
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Well the main architectural choice here was having traditional arrays as buffers.
+This is not the most optimal implementation, but the most simple one, and just in case some crazy guy asks for a random access within a buffer, it is possible to respond in O(1) time.
+However rapid text input is slower than of linked lists - O(n) instead of O(1), because of needing to move lines.
 
-## Folder Structure
+Additionally we have a space placeholder character for when the mouse moves to a new region, where there is no character from previous iterations.
 
-The workspace contains two folders by default, where:
+## What was left out
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+For performance it would be possible to switch the buffers from arrays to linked lists.
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+Resizing would just need reparsing of the buffers and repositionning the cursor. But the rest of the implementation is expected to stay the same.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+Inserting a line could be more efficient than inserting n times individual characters. This can be achieved by moving existing characters only once - to their final location.
 
-## Dependency Management
+Special characters (such as newline) were not addressed as it seemed as not the primary focus of the task. However, the implementation supports lines being below the designated width.
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+There should be much more test cases than there is currently, but this was more representative (instead of exaustive) - to show the main ideas. There are 24 tests.
