@@ -34,4 +34,13 @@ public class Cell {
         italic = false;
         underline = false;
     }
+
+    public boolean equals(Cell other) {
+        return this.character == other.character &&
+               this.foreground_color == other.foreground_color &&
+               this.background_color == other.background_color &&
+               this.bold == other.bold &&
+               this.italic == other.italic &&
+               this.underline == other.underline;
+    }
 }

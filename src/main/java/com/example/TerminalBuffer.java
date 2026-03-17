@@ -43,6 +43,14 @@ public class TerminalBuffer {
         template.underline = value;
     }
 
+    public void SetBGColor(short clr) {
+        template.background_color = clr;
+    }
+
+    public void SetFGColor(short clr) {
+        template.foreground_color = clr;
+    }
+
     public int GetCursorColumn() {
         return pos_x;
     }
@@ -214,7 +222,7 @@ public class TerminalBuffer {
     }
 
     public Cell GetCellScreen(int x, int y) {
-        if (y >= screen.size() || x >= screen.get(y).size()) {
+        if (y < 0 || x < 0 || y >= screen.size() || x >= screen.get(y).size()) {
             return new Cell();
         }
 
